@@ -140,7 +140,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isSameOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  return origin ? origin === request.nextUrl.origin : request.headers.get("sec-fetch-site") === "same-origin";
+  if (!origin) return request.headers.get("sec-fetch-site") === "same-origin";
+
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (!host) return false;
+
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
 }
 
 function extractAnswer(payload: unknown) {

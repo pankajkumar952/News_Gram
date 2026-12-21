@@ -77,7 +77,18 @@ export function clearSessionCookie(response: NextResponse) {
 
 export function hasSameOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  return origin ? origin === request.nextUrl.origin : request.headers.get("sec-fetch-site") === "same-origin";
+  if (!origin) return request.headers.get("sec-fetch-site") === "same-origin";
+
+  const host = (
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host")
+  )?.split(",")[0].trim();
+  if (!host) return false;
+
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
 }
 
 function hashSessionToken(token: string) {
