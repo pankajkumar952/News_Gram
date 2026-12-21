@@ -1,45 +1,366 @@
-# India Live Update 24/7
+# 🇮🇳 India Live Update 24/7
 
-A full-screen, responsive Next.js micro-news experience with a bright natural palette, mandatory vertical card snapping, concise article summaries, distinct in-India and global feeds, and filters for all 28 states and 8 union territories. The interface includes reader accounts, saved settings, an optional live-news assistant, a 12-hour India/UTC clock, a feed-refresh indicator, and a breaking-news ticker driven only by stories explicitly marked breaking by the provider.
+### Breaking Headlines. Real-Time Updates. India & The World.
 
-## Run locally
+**India Live Update 24/7** is a modern, full-screen micro-news platform built with Next.js, designed to deliver concise news stories through an immersive, mobile-first reading experience.
 
-Use Node.js 24 or newer. Copy `.env.example` to `.env.local`, then run:
+Stay informed with separate **India and Global news feeds**, state and union territory filters, breaking-news updates, reader accounts, bookmarks, and an optional AI-powered news assistant — all wrapped in a clean, responsive interface.
+
+---
+
+## ✨ Key Features
+
+### 📰 Smart News Experience
+- Dedicated **In India** and **Global** news feeds.
+- Full-screen, vertically snapping news cards.
+- Concise article summaries for faster reading.
+- Smooth card transitions and expandable article summaries.
+- Deep-dive drawer with article summaries and optional video.
+- Automatic image selection with publisher-specific fallbacks.
+- Lazy-loaded images for improved performance.
+
+### 🇮🇳 India-Wide Coverage
+- Filters for all **28 Indian states and 8 Union Territories**.
+- Region-based story matching using headlines and summaries.
+- Dedicated India news stream powered by Google News RSS.
+- Easy switching between India and Global coverage.
+
+### 🌍 Multiple Live News Sources
+- Google News RSS
+- RSS.app
+- Reuters News, Events and SEC Filings
+- Al Jazeera RSS
+- BBC RSS feeds discovered through its OPML index
+- Optional Al Jazeera OPML discovery
+- Configurable news API fallback providers
+
+### 🚨 Breaking News & Live Updates
+- Breaking-news ticker driven exclusively by provider-marked stories.
+- Automatic feed refresh every 30 seconds.
+- Feed refresh status indicator.
+- Latest successful feed data retained during temporary outages.
+- Incremental story loading as readers approach the end of the feed.
+- Browser notifications for newly ingested articles.
+
+### 👤 Reader Accounts & Personalization
+- Secure reader registration and login.
+- Password hashing using Node.js scrypt.
+- HttpOnly session cookies.
+- Personal bookmarks and saved articles.
+- User profile preferences.
+- Device-level bookmark storage with account synchronization.
+
+### 🤖 Optional AI News Assistant
+- AI-powered news conversations.
+- Article translation into multiple languages.
+- Context-aware responses using recent feed stories.
+- OpenAI Chat Completions-compatible providers.
+- Configurable fallback providers and API credentials.
+- Graceful handling when AI services are unavailable.
+
+### ⏰ Additional Experience
+- 12-hour Indian Standard Time clock.
+- One-click IST / UTC switching.
+- Category filters: Politics, Business, Tech, Climate, Culture and All.
+- Estimated reading progress indicator.
+- Keyboard navigation using arrow and page keys.
+- Mobile-friendly swipe navigation.
+
+---
+
+## 🎨 User Experience
+
+The interface focuses on simplicity, readability and speed.
+
+| Design Element | Experience |
+|---|---|
+| Layout | Full-screen responsive interface |
+| Theme | Bright, natural colour palette |
+| Navigation | Vertical card scrolling and snapping |
+| Reading | Short summaries with expandable content |
+| Feeds | Separate India and Global streams |
+| Categories | Expandable category filters |
+| Images | Lazy loading with fallback support |
+| Accessibility | Keyboard and touch navigation |
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| React | User interface |
+| TypeScript | Type-safe development |
+| Node.js | Server-side functionality |
+| RSS / OPML | News aggregation |
+| SQLite | Reader accounts and preferences |
+| scrypt | Password hashing |
+| HTTP-only Cookies | Session management |
+| AI API | News assistant and translation |
+| CSS | Responsive interface and animations |
+
+---
+
+## 📰 News Aggregation Architecture
+
+The application uses a multi-source RSS-first architecture.
+
+**India Feed**
+- Google News RSS search.
+
+**Global Feed**
+- RSS.app
+- Reuters News RSS
+- Reuters Events RSS
+- Reuters SEC Filings RSS
+- Al Jazeera RSS
+- BBC RSS feeds discovered through OPML.
+
+### How News Fetching Works
+
+1. The server concurrently fetches configured RSS sources.
+2. OPML indexes are parsed to discover additional RSS feeds.
+3. A bounded worker pool manages concurrent feed requests.
+4. Stories from successful sources are aggregated.
+5. Duplicate headlines are removed.
+6. The application uses the configured API fallback only when all RSS sources for the selected feed return no stories.
+7. Previously successful stories are served during complete outages.
+
+**Performance and reliability**
+- 30-second in-memory feed cache.
+- Six-second source request timeout.
+- Independent source failure handling.
+- No application-level per-feed story cap during aggregation.
+- Stable publisher-specific image fallbacks.
+
+> Note: Regional filtering is based on state or territory names found in article headlines and summaries. It is not a separate RSS feed for each state.
+
+---
+
+## ⚙️ Installation & Local Setup
+
+### Prerequisites
+
+- Node.js 24 or newer.
+- npm.
+- Git.
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd india-live-update-24-7
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
+```
+
+### 3. Configure environment variables
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Configure the required values according to your selected news and AI providers.
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The app reads India and global headlines from configured RSS sources. If every RSS source fails for a feed, it can use an optional configured news API; otherwise it serves the last successful cached stories or reports a service error. Without an AI provider configured, the chat reports that it is unavailable rather than generating an ungrounded answer.
+### 5. Open the application
 
-## Live news feeds
+Visit:
 
-The server concurrently fetches and parses these sources:
+```text
+http://localhost:3000
+```
 
-* India: Google News RSS search (`INDIA_RSS_URL`).
-* Global: RSS.app (`GLOBAL_RSS_URL`), Reuters news releases/events/SEC filings (`REUTERS_NEWS_RSS_URL`, `REUTERS_EVENTS_RSS_URL`, `REUTERS_FILINGS_RSS_URL`), Al Jazeera RSS (`ALJAZEERA_RSS_URL`), and RSS feeds discovered from the BBC OPML index (`BBC_OPML_URL`).
-* Optional Al Jazeera OPML discovery is supported through `ALJAZEERA_OPML_URL`; the supplied feed request did not include an Al Jazeera OPML URL, so the verified Al Jazeera RSS endpoint is enabled by default.
+---
 
-The supplied Google News search page is HTML; the RSS search address above is its RSS equivalent. OPML indexes are parsed server-side and all allowed RSS URLs listed by each configured OPML source are fetched concurrently using a bounded worker pool. All fetched stories are aggregated without an application per-feed story cap, then duplicate titles are removed; one failing source does not block the rest. Each source request includes an application User-Agent and a feed-appropriate Accept header. The parser selects the largest available image from media content, thumbnails, enclosures, image tags, and `srcset` metadata, and assigns a stable, publisher-specific high-resolution fallback when no article image exists. The UI lazy-loads valid images and switches to that publisher fallback if an article image fails. The application tries configured API providers only when all RSS sources for the selected feed return no stories. Feed results are cached in memory for 30 seconds, requests time out after six seconds, and the last successful result is served during a complete outage. Region matching for India is based on state or territory names appearing in the headline or summary; the Google News feed itself is a general India search, not a separate state feed. Google News RSS terms restrict use to personal, non-commercial feed readers; verify your intended site's use against the feed's terms.
+## 🔐 Environment Configuration
 
-Optional API fallback settings are `INDIA_NEWS_API_URL`/`INDIA_NEWS_API_KEY` (World News API), `GLOBAL_NEWS_API_URL`/`MEDIASTACK_API_KEY`, and `MASTER_NEWS_API_URL`/`MASTER_NEWS_API_KEY` (for example, NewsData.io). RSS is always tried first; the configured API providers are queried only when the feed's RSS sources return no stories. Each provider can have `*_API_KEY_FALLBACK` or `*_API_KEY_2` credentials. Keep all credentials server-side. Swipe vertically, scroll, or use the arrow/page keys to move between isolated, full-viewport cards with mandatory vertical scroll snapping. **Read more** smoothly expands the card summary; the deep-dive drawer can show the feed summary and an optional video. The category pills collapse to **All** and the active category; expand them to choose Politics, Business, Tech, Climate, Culture, or All. A card's estimated reading bar advances while that card is in view. The header labels the selected stream (**In India** or **Global**) and reports the time since the most recent successful feed refresh. The clock toggles between Indian Standard Time and UTC.
+The application supports optional external providers.
 
-## Accounts and AI chat
+| Variable | Purpose |
+|---|---|
+| `INDIA_RSS_URL` | India news RSS |
+| `GLOBAL_RSS_URL` | Global news RSS |
+| `REUTERS_NEWS_RSS_URL` | Reuters news |
+| `REUTERS_EVENTS_RSS_URL` | Reuters events |
+| `REUTERS_FILINGS_RSS_URL` | Reuters filings |
+| `ALJAZEERA_RSS_URL` | Al Jazeera RSS |
+| `BBC_OPML_URL` | BBC feed discovery |
+| `ALJAZEERA_OPML_URL` | Optional Al Jazeera feed discovery |
+| `INDIA_NEWS_API_URL` | India API fallback |
+| `INDIA_NEWS_API_KEY` | India API credential |
+| `GLOBAL_NEWS_API_URL` | Global API fallback |
+| `MEDIASTACK_API_KEY` | Global API credential |
+| `MASTER_NEWS_API_URL` | Additional news API |
+| `MASTER_NEWS_API_KEY` | Additional API credential |
+| `AI_CHAT_API_URL` | AI provider endpoint |
+| `AI_CHAT_MODEL` | AI model identifier |
+| `AI_CHAT_API_KEY` | AI provider credential |
+| `DATABASE_PATH` | SQLite database location |
 
-Reader registration and login use server-side scrypt password hashes and opaque HttpOnly session cookies. Profile preferences and bookmarks are stored in SQLite at `DATABASE_PATH` (defaults to `data/newsroom.sqlite`); that local data directory is ignored by Git. For deployment, mount a durable writable volume at this path. SQLite on ephemeral or multi-instance/serverless storage is not a shared database: use a durable shared database and adapt the account persistence layer before scaling horizontally. Keep a database backup and serve the app over HTTPS in production.
+Additional fallback credentials and provider configurations are supported. Refer to `.env.example` for the complete configuration.
 
-To enable the news assistant and article translation, configure `AI_CHAT_API_URL`, `AI_CHAT_MODEL`, and `AI_CHAT_API_KEY` for an OpenAI Chat Completions-compatible provider. For Groq, use a currently supported model ID such as `openai/gpt-oss-20b`; retired model IDs return a configuration error. Optional `AI_CHAT_API_KEY_FALLBACK` and `AI_CHAT_API_KEY_2` credentials are tried after authentication, quota, rate-limit, or server errors. Set `AI_CHAT_API_URL_FALLBACK`/`AI_CHAT_MODEL_FALLBACK` or `AI_CHAT_API_URL_2`/`AI_CHAT_MODEL_2` to switch to a different compatible provider (for example, Gemini's OpenAI-compatible endpoint) on fallback attempts. Chat can still answer that it cannot verify current events if the news feed is down; it no longer fails before reaching the configured AI provider. The server sends only a limited window of the current feed and recent conversation turns for chat, or the selected article fields for translation. Translation supports Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Urdu, Spanish, French, German, Arabic, Chinese, Japanese, and Portuguese. Provider credentials remain server-side.
+**Security:** Never commit `.env.local`, API keys, database credentials or other secrets to GitHub. Keep provider credentials on the server.
 
-If translation returns HTTP 503, check that `.env.local` contains a non-empty `AI_CHAT_API_URL`, `AI_CHAT_MODEL`, and at least one valid AI key (`AI_CHAT_API_KEY`, `AI_CHAT_API_KEY_FALLBACK`, or `AI_CHAT_API_KEY_2`), then restart `npm run dev`. The translation route lists missing configuration names in its response and never returns credential values.
+---
 
-Bookmarks and browser-notification permission are also cached on the device for immediate use. On sign-in, device bookmarks are merged into the account; account settings then sync through the profile API. Live notifications require browser permission and are sent only when a newly ingested article arrives from a configured live provider.
+## 🤖 AI Assistant Configuration
 
-The browser refreshes the selected feed and region every 30 seconds, initially loads a bounded batch, and fetches subsequent batches as the reader nears the end of the swipe feed. All available stories remain reachable without a client-side item-count cap. Breaking status is never inferred from RSS. For durable or multi-instance ingestion, use a shared cache and verify feed usage rights and source quality. Reuters feeds may deny requests depending on network, region, or rate limits; other configured sources continue independently.
+To enable AI chat and article translation, configure:
 
-## Checks
+```env
+AI_CHAT_API_URL=
+AI_CHAT_MODEL=
+AI_CHAT_API_KEY=
+```
+
+The application supports OpenAI Chat Completions-compatible providers.
+
+For example, Groq can use a currently supported model ID such as:
+
+```env
+AI_CHAT_API_URL=https://api.groq.com/openai/v1/chat/completions
+AI_CHAT_MODEL=openai/gpt-oss-20b
+AI_CHAT_API_KEY=your_api_key
+```
+
+Optional fallback providers can be configured to improve availability.
+
+### Supported Translation Languages
+
+Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Urdu, Spanish, French, German, Arabic, Chinese, Japanese and Portuguese.
+
+If an AI provider is not configured, the assistant reports that the service is unavailable rather than generating ungrounded answers.
+
+---
+
+## 👥 Accounts & Database
+
+Reader accounts and preferences are stored using SQLite.
+
+Default database location:
+
+```text
+data/newsroom.sqlite
+```
+
+Features include:
+- Server-side scrypt password hashing.
+- Opaque HttpOnly session cookies.
+- User profile preferences.
+- Saved bookmarks.
+- Device-to-account bookmark synchronization.
+
+**Production considerations:**
+
+- Mount a durable writable volume for SQLite.
+- Back up the database regularly.
+- Serve the application over HTTPS.
+- Do not rely on ephemeral serverless storage for persistent accounts.
+- For horizontal scaling, migrate to a durable shared database and adapt the account persistence layer.
+
+---
+
+## 🔔 Browser Notifications
+
+The application supports browser notifications for newly ingested articles.
+
+- Notifications require browser permission.
+- Only newly ingested articles from configured live providers trigger notifications.
+- Device bookmarks are merged into the reader account after sign-in.
+- Account preferences synchronize through the profile API.
+
+---
+
+## 🚀 Production & Deployment Notes
+
+Before deploying:
+
+- Configure all required environment variables.
+- Set up persistent database storage.
+- Configure your RSS sources and optional API fallbacks.
+- Add valid AI provider credentials if AI functionality is required.
+- Enable HTTPS.
+- Verify news feed usage rights and provider restrictions.
+
+**Important:** Google News RSS search feeds have usage restrictions, including limitations for personal, non-commercial feed readers. Verify that your intended deployment and use comply with the applicable terms.
+
+For multi-instance deployments, use shared caching and durable shared database infrastructure.
+
+---
+
+## 🧪 Quality Checks
+
+Run the production build:
 
 ```bash
 npm run build
+```
+
+Run lint checks:
+
+```bash
 npm run lint
 ```
+
+Both checks should pass before production deployment.
+
+---
+
+## 📌 Important Notes
+
+- RSS is always attempted before API fallback providers.
+- Breaking-news status is never inferred by the application.
+- Failed individual news sources do not block other sources.
+- Reuters feeds may be unavailable due to network, regional or rate-limit restrictions.
+- AI responses depend on the configured provider.
+- The application does not guarantee real-time publication by external news providers.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential improvements for future releases:
+
+- Personalized AI-powered news recommendations.
+- Advanced state-wise news discovery.
+- More publisher integrations.
+- Improved article search and discovery.
+- Progressive Web App (PWA) support.
+- Advanced notification preferences.
+- Shared database and distributed caching.
+
+---
+
+## 👨‍💻 Developer
+
+**Built with ❤️ by Er. Pankaj Kumar**
+
+Full Stack Developer | Software Engineer | AI Enthusiast
+
+- GitHub: https://github.com/pankajkumar952/
+- LinkedIn: https://www.linkedin.com/in/pankaj-kumar-0b82a8238/
+
+---
+
+### 🇮🇳 Stay Informed. Stay Ahead.
+
+**India Live Update 24/7 — News from India and around the World, all in one place.**
