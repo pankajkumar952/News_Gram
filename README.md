@@ -6,6 +6,12 @@
 
 Stay informed with separate **India and Global news feeds**, state and union territory filters, breaking-news updates, reader accounts, bookmarks, and an optional AI-powered news assistant — all wrapped in a clean, responsive interface.
 
+## 🌐 Live Demo
+
+<https://news-gram.onrender.com/>
+
+**[🚀 Visit India Live Update 24/7](https://news-gram.onrender.com/)**
+
 ---
 
 ## ✨ Key Features
@@ -102,42 +108,6 @@ The interface focuses on simplicity, readability and speed.
 
 ---
 
-## 📰 News Aggregation Architecture
-
-The application uses a multi-source RSS-first architecture.
-
-**India Feed**
-- Google News RSS search.
-
-**Global Feed**
-- RSS.app
-- Reuters News RSS
-- Reuters Events RSS
-- Reuters SEC Filings RSS
-- Al Jazeera RSS
-- BBC RSS feeds discovered through OPML.
-
-### How News Fetching Works
-
-1. The server concurrently fetches configured RSS sources.
-2. OPML indexes are parsed to discover additional RSS feeds.
-3. A bounded worker pool manages concurrent feed requests.
-4. Stories from successful sources are aggregated.
-5. Duplicate headlines are removed.
-6. The application uses the configured API fallback only when all RSS sources for the selected feed return no stories.
-7. Previously successful stories are served during complete outages.
-
-**Performance and reliability**
-- 30-second in-memory feed cache.
-- Six-second source request timeout.
-- Independent source failure handling.
-- No application-level per-feed story cap during aggregation.
-- Stable publisher-specific image fallbacks.
-
-> Note: Regional filtering is based on state or territory names found in article headlines and summaries. It is not a separate RSS feed for each state.
-
----
-
 ## ⚙️ Installation & Local Setup
 
 ### Prerequisites
@@ -161,8 +131,6 @@ npm install
 
 ### 3. Configure environment variables
 
-Copy the example environment file:
-
 ```bash
 cp .env.example .env.local
 ```
@@ -173,8 +141,6 @@ On Windows PowerShell:
 Copy-Item .env.example .env.local
 ```
 
-Configure the required values according to your selected news and AI providers.
-
 ### 4. Start the development server
 
 ```bash
@@ -182,8 +148,6 @@ npm run dev
 ```
 
 ### 5. Open the application
-
-Visit:
 
 ```text
 http://localhost:3000
@@ -218,7 +182,7 @@ The application supports optional external providers.
 
 Additional fallback credentials and provider configurations are supported. Refer to `.env.example` for the complete configuration.
 
-**Security:** Never commit `.env.local`, API keys, database credentials or other secrets to GitHub. Keep provider credentials on the server.
+**Security:** Never commit `.env.local`, API keys, database credentials or other secrets to GitHub.
 
 ---
 
@@ -270,7 +234,6 @@ Features include:
 - Device-to-account bookmark synchronization.
 
 **Production considerations:**
-
 - Mount a durable writable volume for SQLite.
 - Back up the database regularly.
 - Serve the application over HTTPS.
@@ -293,7 +256,6 @@ The application supports browser notifications for newly ingested articles.
 ## 🚀 Production & Deployment Notes
 
 Before deploying:
-
 - Configure all required environment variables.
 - Set up persistent database storage.
 - Configure your RSS sources and optional API fallbacks.
@@ -309,15 +271,8 @@ For multi-instance deployments, use shared caching and durable shared database i
 
 ## 🧪 Quality Checks
 
-Run the production build:
-
 ```bash
 npm run build
-```
-
-Run lint checks:
-
-```bash
 npm run lint
 ```
 
@@ -337,8 +292,6 @@ Both checks should pass before production deployment.
 ---
 
 ## 🔮 Future Enhancements
-
-Potential improvements for future releases:
 
 - Personalized AI-powered news recommendations.
 - Advanced state-wise news discovery.
